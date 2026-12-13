@@ -1,5 +1,6 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, Response
 from analyzer import analyze_password
+from report import build_report
 
 app = Flask(__name__)
 app.json.sort_keys = False   # keep the checklist in our order
@@ -24,6 +25,16 @@ def awareness():
 @app.route("/quiz")
 def quiz():
     return render_template("quiz.html")
-
+@app.route("/report", methods=["POST"])
+def report():
+    data = request.get_json(silent=True) or {}
+    password = str(data.get("password", ""))[:128]
+    result = analyze_password(password)
+    pdf_bytes = build_report(result)
+    return Response(
+        pdf_bytes,
+        mimetype="application/pdf",
+        headers={"Content-Disposition": "attachment; filename=password_report.pdf"},
+    )
 if __name__ == "__main__":
     app.run(debug=True)

@@ -44,6 +44,7 @@
 
     <h3>Recommendations</h3>
     <ul id="tips"></ul>
+        <button id="download" type="button" style="margin-top:16px;">Download report (PDF)</button>
   </div>
 
   <script>
@@ -91,7 +92,19 @@
       fill("checks", Object.entries(r.checks), true);
       fill("tips", r.tips.map(t => [t, true]), false);
     }
-
+    document.getElementById("download").onclick = async function () {
+      if (!pw.value) { alert("Type a password first."); return; }
+      const res = await fetch("/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pw.value })
+      });
+      const blob = await res.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "password_report.pdf";
+      link.click();
+    };
     pw.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(analyze, 200); });
   </script>
 </body>
