@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, jsonify, Response
-from analyzer import analyze_password
+from analyzer import analyze_password, generate_passphrase
 from report import build_report
 
 app = Flask(__name__)
@@ -36,5 +36,8 @@ def report():
         mimetype="application/pdf",
         headers={"Content-Disposition": "attachment; filename=password_report.pdf"},
     )
+@app.route("/generate")
+def generate():
+    return jsonify({"passphrase": generate_passphrase()})
 if __name__ == "__main__":
     app.run(debug=True)

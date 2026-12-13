@@ -34,7 +34,7 @@
       <input type="password" id="pw" placeholder="Enter a password" autocomplete="off">
       <button id="toggle" type="button">Show</button>
     </div>
-
+    <button id="gen" type="button" style="margin-top:10px;">Generate a strong passphrase</button>
     <div class="bar"><div id="fill"></div></div>
     <div id="label"></div>
     <div id="crack"></div>
@@ -104,6 +104,14 @@
       link.href = URL.createObjectURL(blob);
       link.download = "password_report.pdf";
       link.click();
+    };
+        document.getElementById("gen").onclick = async function () {
+      const res = await fetch("/generate");
+      const r = await res.json();
+      pw.value = r.passphrase;
+      pw.type = "text";
+      document.getElementById("toggle").textContent = "Hide";
+      analyze();
     };
     pw.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(analyze, 200); });
   </script>

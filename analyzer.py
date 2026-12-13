@@ -1,6 +1,6 @@
 import math
 import string
-
+import secrets
 
 def analyze_length_and_types(password):
     """Check length and which kinds of characters the password uses."""
@@ -184,6 +184,14 @@ def analyze_password(password):
         "checks": checks,
         "tips": tips,
     }
+def generate_passphrase(words=5):
+    """Make a random passphrase like 'Blue-Tiger-Moon-Echo-Pear-42' using secure randomness."""
+    word_file = os.path.join(BASE_DIR, "data", "wordlist.txt")
+    with open(word_file, encoding="utf-8") as f:
+        pool = sorted({line.strip().lower() for line in f if line.strip()})
+    chosen = [secrets.choice(pool).capitalize() for _ in range(words)]
+    number = secrets.randbelow(100)
+    return "-".join(chosen) + "-" + str(number)
 if __name__ == "__main__":
     tests = ["abc", "password", "P@ssw0rd", "Hello123", "qwerty2024", "aaa111", "T7#kLm9!qPz2"]
     for pw in tests:
