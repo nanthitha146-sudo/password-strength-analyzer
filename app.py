@@ -16,7 +16,14 @@ def analyze():
     password = str(data.get("password", ""))[:128]
     # Privacy: the password is analysed and thrown away. Never print or save it.
     return jsonify(analyze_password(password))
+@app.route("/awareness")
+def awareness():
+    return render_template("awareness.html")
 
+
+@app.route("/quiz")
+def quiz():
+    return render_template("quiz.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
